@@ -1,0 +1,40 @@
+---
+import SiteHeader from '@/components/SiteHeader.astro';
+import SiteFooter from '@/components/SiteFooter.astro';
+import StudioAnnouncement from '@/components/StudioAnnouncement';
+import '@/styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = 'LUNE & GOLD ATELIER — Współczesna pracownia złotnicza i biżuteria',
+  description = 'Przemyślana biżuteria na co dzień, projekty na zamówienie i staranne naprawy w paryskiej pracowni złotniczej.',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F7F4EE" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body id="top">
+    <StudioAnnouncement client:load />
+    <SiteHeader />
+    <main>
+      <slot />
+    </main>
+    <SiteFooter />
+    <div class="mobile-book-bar">
+      <a href="/book">Umów wizytę w pracowni <span>↗</span></a>
+    </div>
+  </body>
+</html>

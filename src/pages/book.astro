@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BookingWidget from '@/components/BookingWidget';
+import StudioHoursNote from '@/components/StudioHoursNote';
+import StudioBookingFootnote from '@/components/StudioBookingFootnote';
+---
+<BaseLayout
+  title="Umów wizytę w pracowni — LUNE & GOLD ATELIER"
+  description="Umów indywidualną wizytę w sprawie biżuterii na zamówienie, naprawy, czyszczenia lub konsultacji stylistycznej."
+>
+  <section class="page-intro booking-page-intro section-wrap">
+    <div>
+      <p class="eyebrow"><span class="eyebrow-dot"></span> CHWILA TYLKO DLA CIEBIE</p>
+      <h1>Umów wizytę<br /><em>w pracowni.</em></h1>
+      <p class="page-intro-copy">Przyjdź z pomysłem, cennym dla Ciebie przedmiotem lub po prostu z pytaniem. Znajdziemy czas, by przyjrzeć się sprawie i spokojnie o niej porozmawiać.</p>
+    </div>
+    <StudioHoursNote client:load />
+  </section>
+
+  <section class="booking-section section-wrap">
+    <BookingWidget client:load />
+    <StudioBookingFootnote client:load />
+  </section>
+</BaseLayout>

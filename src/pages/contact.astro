@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ContactInquiryForm from '@/components/ContactInquiryForm';
+import StudioContactInfo from '@/components/StudioContactInfo';
+import StudioMap from '@/components/StudioMap';
+---
+<BaseLayout
+  title="Kontakt i lokalizacja pracowni — LUNE & GOLD ATELIER"
+  description="Znajdź pracownię Lune & Gold Atelier w dzielnicy Le Marais w Paryżu. Dane kontaktowe, godziny otwarcia i dojazd."
+>
+  <section class="page-intro contact-page-intro section-wrap">
+    <div>
+      <p class="eyebrow"><span class="eyebrow-dot"></span> POZNAJMY SIĘ</p>
+      <h1>Będzie nam miło<br /><em>Cię poznać.</em></h1>
+      <p class="page-intro-copy">Niezależnie od tego, czy planujesz naprawę, chcesz stworzyć własny projekt, czy masz krótkie pytanie — zapraszamy do kontaktu.</p>
+    </div>
+    <div class="contact-intro-aside">
+      <span>PRACOWNIA</span>
+      <strong>Le Marais, Paryż</strong>
+      <p>Spokojne miejsce, w którym porozmawiamy o biżuterii, którą nosisz, zachowujesz i przekazujesz dalej.</p>
+    </div>
+  </section>
+
+  <section class="contact-content section-wrap">
+    <div class="contact-details-column">
+      <StudioContactInfo client:load />
+
+      <div class="inquiry-block">
+        <p class="eyebrow">WIADOMOŚĆ DO PRACOWNI</p>
+        <h2>Co chodzi Ci<br /><em>po głowie?</em></h2>
+        <ContactInquiryForm client:load />
+      </div>
+    </div>
+
+    <aside class="contact-map-column">
+      <StudioMap client:load />
+    </aside>
+  </section>
+
+  <section class="contact-bottom-band">
+    <p>DOBRA PRACA ZACZYNA SIĘ OD ROZMOWY.</p>
+    <a href="/book">Znajdź na nią chwilę <span>↗</span></a>
+  </section>
+</BaseLayout>

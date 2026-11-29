@@ -1,0 +1,91 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CollectionExperience from '@/components/CollectionExperience';
+import CategoryShowcase from '@/components/CategoryShowcase';
+import CraftServicesList from '@/components/CraftServicesList';
+---
+<BaseLayout
+  title="LUNE & GOLD ATELIER — Biżuteria na co dzień. Osobisty charakter."
+  description="Współczesna paryska pracownia złotnicza tworząca biżuterię na co dzień, projekty na zamówienie i staranne naprawy."
+>
+  <section class="home-hero">
+    <img class="home-hero-image" src="https://shellor-bijoux.fr/images/posts/marque-bijoux-fantaisie-tendance.webp" alt="Rzeźbiarska złota biżuteria ułożona na blokach z trawertynu w naturalnym świetle" fetchpriority="high" />
+    <div class="home-hero-wash"></div>
+    <div class="home-hero-content">
+      <p class="eyebrow hero-eyebrow"><span class="eyebrow-dot"></span> BIŻUTERIA SZLACHETNA · TWORZONA Z UWAŻNOŚCIĄ</p>
+      <h1>Biżuteria na co dzień.<br /><em>Twój osobisty znak.</em></h1>
+      <p class="hero-intro">Przemyślane formy z metali szlachetnych, ręcznie kształtowane z cierpliwością, by stać się częścią Twojej codzienności.</p>
+      <a class="button button-dark hero-button" href="/book">Umów wizytę <span>↗</span></a>
+      <span class="hero-caption">KRÓTKIE SERIE · METALE SZLACHETNE Z RECYKLINGU · PARYŻ</span>
+    </div>
+    <div class="hero-side-note"><span>01 — 04</span><span>BIŻUTERIA NA CO DZIEŃ</span></div>
+  </section>
+
+  <section class="featured-section section-wrap" id="collection">
+    <div class="section-heading featured-heading">
+      <div>
+        <p class="eyebrow">KILKA NASZYCH ULUBIONYCH</p>
+        <h2>Przedmioty, które warto<br /><em>mieć blisko.</em></h2>
+      </div>
+      <p class="section-aside">Subtelne formy, przemyślane proporcje i miejsce na drobną niedoskonałość. Każdy projekt zaczyna się przy złotniczym stole, a kończy razem z Tobą.</p>
+    </div>
+    <CollectionExperience client:load />
+    <div class="collection-footnote"><span>01—04 / AKTUALNA KOLEKCJA</span><span>Każdy model możemy wykonać na zamówienie</span></div>
+  </section>
+
+  <section class="craft-band">
+    <div class="craft-band-copy">
+      <p class="eyebrow">JAK TWORZYMY</p>
+      <h2>Przemyślana<br /><em>w każdym detalu.</em></h2>
+      <p>Wierzymy, że najlepsza biżuteria sprawia wrażenie, jakby zawsze do nas należała. Pracujemy z metalami szlachetnymi z recyklingu, z cierpliwością nadając kształt każdej krzywiźnie, zapięciu i oprawie. Bez dróg na skróty i zbędnego blasku — stawiamy na rzetelne złotnictwo oraz przedmioty stworzone do częstego noszenia.</p>
+      <a class="text-link" href="/contact">Poznaj naszą pracownię <span>↗</span></a>
+      <span class="craft-band-index">01 / NASZE PODEJŚCIE</span>
+    </div>
+    <div class="craft-band-images">
+      <figure class="craft-image-large">
+        <img src="https://www.deorra.com/deorra_craftsmanship_workshop_1772844472004.png" alt="Dłonie złotnika precyzyjnie pracujące nad niewielkim złotym przedmiotem" loading="lazy" />
+        <figcaption>01. RZEMIOSŁO WŁASNYMI RĘKAMI</figcaption>
+      </figure>
+      <figure class="craft-image-small">
+        <img src="https://goldenplanetjewelry.com/cdn/shop/articles/b7.webp?v=1778928594" alt="Minimalistyczna złota biżuteria w kremowym pudełku prezentowym" loading="lazy" />
+        <figcaption>02. STWORZONE, BY ZOSTAĆ Z TOBĄ</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="category-section section-wrap">
+    <div class="section-heading category-heading">
+      <div>
+        <p class="eyebrow">KOLEKCJA WEDŁUG FORMY</p>
+        <h2>Znajdź swoją<br /><em>codzienną biżuterię.</em></h2>
+      </div>
+      <p class="section-aside">Projekty, które subtelnie prezentują się solo i pięknie łączą ze sobą. Wybierz formę, aby poznać kolekcję.</p>
+    </div>
+    <CategoryShowcase client:load />
+    <div class="category-bottom-note"><span>RĘCZNIE WYKAŃCZANE W NASZEJ PARYSKIEJ PRACOWNI</span><span>ZŁOTO Z RECYKLINGU · NA ZAMÓWIENIE</span></div>
+  </section>
+
+  <section class="services-section">
+    <div class="services-inner section-wrap">
+      <div class="services-intro">
+        <p class="eyebrow">DBAMY O TO, CO DLA CIEBIE WAŻNE</p>
+        <h2>Piękne przedmioty<br /><em>zasługują na troskę.</em></h2>
+        <p>Od drobnej naprawy po całkowitą metamorfozę — poświęcamy czas przedmiotom, które mają znaczenie. Każdą usługę zaczynamy od rozmowy i jasnej wyceny.</p>
+        <a class="button button-dark" href="/book">Umów spotkanie <span>↗</span></a>
+      </div>
+      <div class="service-list-wrap">
+        <CraftServicesList client:load />
+        <p class="service-disclaimer">Podane ceny są orientacyjne i dotyczą kwot początkowych. Ostateczna wycena zależy od metalu, konstrukcji i stanu biżuterii.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing-cta">
+    <div class="closing-cta-inner">
+      <p class="eyebrow">DOBRY POCZĄTEK</p>
+      <h2>Przynieś nam swój pomysł.<br /><em>Resztę wspólnie ukształtujemy.</em></h2>
+      <a class="button button-light" href="/book">Znajdź termin w pracowni <span>↗</span></a>
+    </div>
+    <span class="closing-cta-mark">L/G</span>
+  </section>
+</BaseLayout>
