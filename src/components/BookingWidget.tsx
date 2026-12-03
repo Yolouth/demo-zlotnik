@@ -16,7 +16,7 @@ import {
   type StudioData,
 } from '@/data/studio';
 import { addBooking, formatPrice, readStudioData, subscribeToStudioData } from '@/lib/storage';
-import { isClosedHours, isMatchingWeekday, polishWeekdayShort, serviceNameLabel } from '@/lib/pl';
+import { isClosedHours, isMatchingWeekday, pieceNameLabel, polishWeekdayShort, serviceNameLabel } from '@/lib/pl';
 
 const TIME_SLOTS = ['10:00', '11:00', '12:30', '14:30', '16:00', '17:00'];
 
@@ -134,7 +134,7 @@ export default function BookingWidget() {
     if (piece) {
       setSelectedServiceId('bespoke-sizing');
       const notes = document.querySelector<HTMLTextAreaElement>('#booking-notes');
-      if (notes) notes.value = `Chcę porozmawiać o modelu: ${piece.name}.`;
+      if (notes) notes.value = `Chcę porozmawiać o modelu: ${pieceNameLabel(piece.name)}.`;
     }
   }, []);
 
@@ -263,7 +263,7 @@ export default function BookingWidget() {
                 onClick={() => { setSelectedServiceId(service.id); setConfirmedBooking(null); setError(''); }}
                 aria-pressed={selectedServiceId === service.id}
               >
-                <span className="service-option-top"><span className="service-option-name">{service.name}</span><span className="selection-dot" /></span>
+                <span className="service-option-top"><span className="service-option-name">{serviceNameLabel(service.name)}</span><span className="selection-dot" /></span>
                 <span className="service-option-foot"><span><Clock3 size={13} /> {service.duration} min</span><strong>{formatPrice(service.price)}</strong></span>
                 <span className="service-option-description">{service.description}</span>
               </button>

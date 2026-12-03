@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
 import {
-  ArrowUpRight, CalendarDays, Check, CheckCircle2, ChevronDown, Clock3, Gem, ImagePlus,
-  LayoutDashboard, LogOut, Mail, Menu, Pencil, Plus, RotateCcw, Save, Search, Settings2,
+  CalendarDays, Check, CheckCircle2, ChevronDown, Clock3, Gem, ImagePlus,
+  LogOut, Menu, Pencil, Plus, RotateCcw, Save, Search, Settings2,
   ShieldCheck, Sparkles, Trash2, X,
 } from 'lucide-react';
 import {
@@ -206,7 +206,7 @@ export default function AdminDashboard() {
   }
 
   function openServiceEditor(service?: Service) {
-    setServiceDraft(service ? { ...service } : { ...EMPTY_SERVICE });
+    setServiceDraft(service ? { ...service, name: serviceNameLabel(service.name) } : { ...EMPTY_SERVICE });
     setEditingServiceId(service?.id ?? null);
     setServiceEditorOpen(true);
   }
@@ -289,10 +289,11 @@ export default function AdminDashboard() {
   }
 
   function deletePiece(piece: Piece) {
-    if (!window.confirm(`Usunąć „${piece.name}” z kolekcji na stronie?`)) return;
+    const name = pieceNameLabel(piece.name);
+    if (!window.confirm(`Usunąć „${name}” z kolekcji na stronie?`)) return;
     const next = updateStudioData((current) => ({ ...current, pieces: current.pieces.filter((item) => item.id !== piece.id) }));
     setData(next);
-    notify(`Usunięto „${piece.name}”.`);
+    notify(`Usunięto „${name}”.`);
   }
 
   function saveStudioSettings(event: FormEvent<HTMLFormElement>) {
@@ -329,10 +330,10 @@ export default function AdminDashboard() {
 
   if (!isAuthenticated) {
     return (
-      <div className="admin-login-page">
+      <div className="admin-login-page min-w-0 max-w-full overflow-x-hidden">
         <div className="admin-login-top">
           <a className="admin-wordmark" href="/">LUNE <i>&</i> GOLD <span>ATELIER</span></a>
-          <a className="admin-live-link" href="/">Wróć na stronę <ArrowUpRight size={14} /></a>
+          <a className="admin-live-link" href="/">Wróć na stronę</a>
         </div>
         <div className="admin-login-layout">
           <div className="admin-login-image">
@@ -350,10 +351,10 @@ export default function AdminDashboard() {
               <form onSubmit={handleLogin} className="admin-login-form">
                 <Field label="Hasło demonstracyjne"><input type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Wpisz hasło do pracowni" autoComplete="current-password" /></Field>
                 {loginError && <p className="admin-form-error" role="alert">{loginError}</p>}
-                <button className="admin-primary-button" type="submit">Zaloguj do panelu <ArrowUpRight size={16} /></button>
+                <button className="admin-primary-button" type="submit">Zaloguj do panelu</button>
               </form>
               <div className="admin-demo-hint"><span>KOD DOSTĘPU DEMO</span><strong>lune123</strong><small>Podczas prezentacji możesz skorzystać z logowania jednym kliknięciem.</small></div>
-              <button type="button" className="admin-demo-button" onClick={() => { sessionStorage.setItem('lga-admin-demo-auth', 'true'); setIsAuthenticated(true); setLoginError(''); }}>Zaloguj demo <ArrowUpRight size={15} /></button>
+              <button type="button" className="admin-demo-button" onClick={() => { sessionStorage.setItem('lga-admin-demo-auth', 'true'); setIsAuthenticated(true); setLoginError(''); }}>Zaloguj demo</button>
               <p className="admin-login-footnote"><ShieldCheck size={13} /> Dostęp wyłącznie demonstracyjny. Nie skonfigurowano uwierzytelniania po stronie serwera.</p>
             </div>
           </div>
@@ -363,8 +364,22 @@ export default function AdminDashboard() {
     );
   }
 
+  function selectTab(tab: TabId) {
+    if (mobileNavOpen && activeTab !== tab) window.scrollTo({ top: 0, behavior: 'instant' });
+    setActiveTab(tab);
+    setMobileNavOpen(false);
+  }
+
+  const tabButtons = tabs.map((tab, index) => (
+    <button type="button" key={tab.id} className={`admin-nav-item ${activeTab === tab.id ? 'active' : ''}`} onClick={() => selectTab(tab.id)}>
+      <span className="admin-nav-icon">{tab.icon}</span>
+      <span className="admin-nav-copy"><strong>{tab.label}</strong><small>{tab.detail}</small></span>
+      <span className="admin-nav-index">0{index + 1}</span>
+    </button>
+  ));
+
   return (
-    <div className="admin-dashboard">
+    <div className="admin-dashboard min-w-0 max-w-full overflow-x-hidden">
       <header className="admin-topbar">
         <div className="admin-topbar-brand">
           <a className="admin-wordmark" href="/">LUNE <i>&</i> GOLD <span>ATELIER</span></a>
@@ -372,27 +387,24 @@ export default function AdminDashboard() {
           <span className="admin-workspace-label">PANEL WŁAŚCICIELA</span>
         </div>
         <div className="admin-topbar-actions">
-          <a className="admin-outline-button" href="/" target="_blank" rel="noreferrer">Zobacz stronę na żywo <ArrowUpRight size={14} /></a>
-          <button type="button" className="admin-reset-button" onClick={handleReset}><RotateCcw size={14} /> Zresetuj dane demo</button>
+          <a className="admin-outline-button" href="/" target="_blank" rel="noreferrer">Zobacz stronę na żywo</a>
+          <button type="button" className="admin-reset-button" onClick={handleReset}><RotateCcw size={14} /> Resetuj demo</button>
           <button type="button" className="admin-logout-button" onClick={logout} aria-label="Wyloguj"><LogOut size={16} /></button>
-          <button type="button" className="admin-mobile-menu-button" onClick={() => setMobileNavOpen((value) => !value)} aria-label="Przełącz nawigację panelu"><Menu size={18} /></button>
+          <button type="button" className="admin-mobile-menu-button" onClick={() => setMobileNavOpen((value) => !value)} aria-label={mobileNavOpen ? 'Zamknij menu panelu' : 'Otwórz menu panelu'} aria-expanded={mobileNavOpen} aria-controls="admin-mobile-nav">{mobileNavOpen ? <X size={18} /> : <Menu size={18} />}</button>
         </div>
+        <nav className="admin-sidebar-nav admin-mobile-nav" id="admin-mobile-nav" aria-label="Sekcje zarządzania" hidden={!mobileNavOpen}>
+          {tabButtons}
+        </nav>
       </header>
 
       <div className="admin-dashboard-shell">
-        <aside className={`admin-sidebar ${mobileNavOpen ? 'is-open' : ''}`}>
+        <aside className="admin-sidebar">
           <div className="admin-sidebar-top">
             <p className="admin-eyebrow">ZARZĄDZANIE PRACOWNIĄ</p>
             <h2>Wszystko<br /><em>na swoim miejscu.</em></h2>
           </div>
           <nav className="admin-sidebar-nav" aria-label="Sekcje zarządzania">
-            {tabs.map((tab, index) => (
-              <button type="button" key={tab.id} className={`admin-nav-item ${activeTab === tab.id ? 'active' : ''}`} onClick={() => { setActiveTab(tab.id); setMobileNavOpen(false); }}>
-                <span className="admin-nav-icon">{tab.icon}</span>
-                <span className="admin-nav-copy"><strong>{tab.label}</strong><small>{tab.detail}</small></span>
-                <span className="admin-nav-index">0{index + 1}</span>
-              </button>
-            ))}
+            {tabButtons}
           </nav>
           <div className="admin-sidebar-card">
             <span className="admin-sidebar-card-icon"><Sparkles size={15} /></span>
@@ -427,7 +439,7 @@ export default function AdminDashboard() {
                     <label className="admin-select-wrap"><span className="sr-only">Filtruj według statusu</span><select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)}><option value="All">Wszystkie</option>{STATUS_VALUES.map((status) => <option key={status} value={status}>{statusLabel(status)}</option>)}</select><ChevronDown size={14} /></label>
                   </div>
                 </div>
-                <div className="admin-table-wrap">
+                <div className="admin-table-wrap" role="region" aria-label="Tabela rezerwacji" tabIndex={0}>
                   <table className="admin-appointments-table">
                     <thead><tr><th>Numer rezerwacji</th><th>Klient</th><th>Usługa</th><th>Data i godzina</th><th>Uwagi</th><th>Status</th><th>Działania</th></tr></thead>
                     <tbody>
@@ -473,7 +485,7 @@ export default function AdminDashboard() {
                         <label className="admin-toggle"><input type="checkbox" checked={service.showOnHome} onChange={(event) => updateService(service.id, { showOnHome: event.target.checked })} /><span className="admin-toggle-track" /><span>Lista na stronie głównej</span></label>
                         <label className="admin-toggle"><input type="checkbox" checked={service.bookable} onChange={(event) => updateService(service.id, { bookable: event.target.checked })} /><span className="admin-toggle-track" /><span>Kalendarz rezerwacji</span></label>
                       </div>
-                      <div className="admin-card-actions"><button type="button" className="admin-icon-button" onClick={() => openServiceEditor(service)} aria-label={`Edytuj ${service.name}`}><Pencil size={15} /> Edytuj</button><button type="button" className="admin-icon-button danger" onClick={() => deleteService(service.id)} aria-label={`Usuń ${service.name}`}><Trash2 size={15} /> Usuń</button></div>
+                      <div className="admin-card-actions"><button type="button" className="admin-icon-button" onClick={() => openServiceEditor(service)} aria-label={`Edytuj ${serviceNameLabel(service.name)}`}><Pencil size={15} /> Edytuj</button><button type="button" className="admin-icon-button danger" onClick={() => deleteService(service.id)} aria-label={`Usuń ${serviceNameLabel(service.name)}`}><Trash2 size={15} /> Usuń</button></div>
                     </div>
                   </article>
                 ))}
@@ -570,7 +582,7 @@ export default function AdminDashboard() {
                   <div className="admin-announcement-editor">
                     <label className="admin-toggle admin-toggle-large"><input name="announcementEnabled" type="checkbox" checked={studioDraft.announcement.enabled} onChange={(event) => setStudioDraft((current) => ({ ...current, announcement: { ...current.announcement, enabled: event.target.checked } }))} /><span className="admin-toggle-track" /><span>Pokaż baner informacyjny na stronie</span></label>
                     <Field label="Treść komunikatu"><input name="announcementText" value={studioDraft.announcement.text} onChange={(event) => setStudioDraft((current) => ({ ...current, announcement: { ...current.announcement, text: event.target.value } }))} placeholder="Przyjmujemy zamówienia indywidualne na wiosnę" /></Field>
-                    {studioDraft.announcement.enabled && studioDraft.announcement.text && <div className="admin-banner-preview"><Sparkles size={13} /> {studioDraft.announcement.text}</div>}
+                    {studioDraft.announcement.enabled && studioDraft.announcement.text && <div className="admin-banner-preview"><Sparkles size={13} /><span>{studioDraft.announcement.text}</span></div>}
                   </div>
                 </section>
                 <div className="admin-settings-save"><span>Po zapisaniu zmiany są od razu widoczne na stronie w tej przeglądarce.</span><button type="submit" className="admin-primary-button"><Save size={16} /> Zapisz ustawienia pracowni</button></div>

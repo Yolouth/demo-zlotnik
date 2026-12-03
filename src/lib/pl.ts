@@ -32,6 +32,8 @@ const roleLabels: Record<string, string> = {
 };
 
 const serviceNameLabels: Record<string, string> = {
+  'Goldsmith Service': 'Usługa złotnicza',
+  'Appointment Service': 'Wizyta w pracowni',
   'Ring Resizing': 'Zmiana rozmiaru pierścionka',
   'Chain Soldering': 'Lutowanie łańcuszka',
   'Prong & Stone Check': 'Kontrola oprawy i kamieni',

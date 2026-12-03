@@ -19,7 +19,7 @@ export default function StudioContactInfo() {
       <div className="contact-detail-block">
         <p className="eyebrow">SKONTAKTUJ SIĘ Z NAMI</p>
         <div className="contact-detail-item"><span>TELEFON</span><a href={`tel:${studio.phone.replace(/\s/g, '')}`}>{studio.phone}</a></div>
-        <div className="contact-detail-item"><span>WHATSAPP</span><a href={studio.whatsappLink || `https://wa.me/${phoneDigits}`} target="_blank" rel="noreferrer">Napisz do nas ↗</a></div>
+        <div className="contact-detail-item"><span>WHATSAPP</span><a href={studio.whatsappLink || `https://wa.me/${phoneDigits}`} target="_blank" rel="noreferrer">Napisz do nas</a></div>
         <div className="contact-detail-item"><span>E-MAIL</span><a href={`mailto:${studio.email}`}>{studio.email}</a></div>
         <div className="contact-detail-item"><span>ADRES</span><p>{studio.address}</p></div>
       </div>

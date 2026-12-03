@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, ArrowRight, X, Sparkles } from 'lucide-react';
+import { ArrowRight, X, Sparkles } from 'lucide-react';
 import { defaultStudioData, type Category, type Piece } from '@/data/studio';
 import { formatPrice, readStudioData, subscribeToStudioData } from '@/lib/storage';
 import { categoryLabel, materialLabel, pieceNameLabel } from '@/lib/pl';
@@ -29,10 +29,10 @@ export default function CollectionExperience() {
       if (event.key === 'Escape') setSelectedPiece(null);
     };
     document.addEventListener('keydown', onKeyDown);
-    document.body.style.overflow = 'hidden';
+    document.body.classList.add('piece-modal-open');
     return () => {
       document.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = '';
+      document.body.classList.remove('piece-modal-open');
     };
   }, [selectedPiece]);
 
@@ -68,11 +68,10 @@ export default function CollectionExperience() {
               key={piece.id}
               type="button"
               onClick={() => setSelectedPiece(piece)}
-              aria-label={`Zobacz szczegóły: ${piece.name}`}
+              aria-label={`Zobacz szczegóły: ${pieceNameLabel(piece.name)}`}
             >
               <span className="piece-image-wrap">
                 <img src={piece.image} alt={piece.imageAlt} loading="lazy" />
-                <span className="piece-open"><ArrowUpRight size={18} strokeWidth={1.5} /></span>
               </span>
               <span className="piece-caption">
                 <span className="piece-caption-name"><span>{piece.number}.</span> {pieceNameLabel(piece.name).toUpperCase()}</span>

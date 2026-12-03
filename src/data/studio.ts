@@ -170,7 +170,7 @@ export const defaultStudioData: StudioData = {
   ],
   inquiries: [],
   studioInfo: {
-    name: 'LUNE & GOLD ATELIER', address: '18 Rue des Ateliers, Le Marais, 75003 Paris, France · Demo address',
+    name: 'LUNE & GOLD ATELIER', address: '18 Rue des Ateliers, Le Marais, 75003 Paryż, Francja · Adres demonstracyjny',
     phone: '+33 1 88 24 61 09', whatsappLink: 'https://wa.me/33188246109', email: 'studio@luneandgold.example',
     hours: [
       { day: 'Monday', hours: 'Closed' }, { day: 'Tuesday', hours: '10:00 – 18:00' },

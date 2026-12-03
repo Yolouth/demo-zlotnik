@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react';
 import type { Category } from '@/data/studio';
 
 const tiles: { name: Category; image: string; alt: string; index: string }[] = [
@@ -21,7 +20,6 @@ export default function CategoryShowcase() {
           <span className="category-tile-shade" />
           <span className="category-index">{tile.index} / 03</span>
           <span className="category-name">{({ Earrings: 'KOLCZYKI', Necklaces: 'NASZYJNIKI', Rings: 'PIERŚCIONKI' } as Record<Category, string>)[tile.name]}</span>
-          <span className="category-arrow"><ArrowUpRight size={17} strokeWidth={1.5} /></span>
         </button>
       ))}
     </div>

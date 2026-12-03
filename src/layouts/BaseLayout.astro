@@ -14,7 +14,7 @@ const {
 } = Astro.props;
 ---
 <!doctype html>
-<html lang="pl">
+<html lang="pl" class="overflow-x-hidden">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,15 +26,15 @@ const {
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
-  <body id="top">
+  <body id="top" class="site-body overflow-x-hidden">
     <StudioAnnouncement client:load />
     <SiteHeader />
-    <main>
+    <main class="min-w-0 max-w-full overflow-x-hidden">
       <slot />
     </main>
     <SiteFooter />
     <div class="mobile-book-bar">
-      <a href="/book">Umów wizytę w pracowni <span>↗</span></a>
+      <a href="/book">Umów wizytę w pracowni</a>
     </div>
   </body>
 </html>

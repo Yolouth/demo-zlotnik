@@ -22,7 +22,7 @@ function migrateLegacyServices(parsed: Record<string, unknown>): Service[] {
   legacyCraft.forEach((item, index) => {
     const id = String(item.id ?? `legacy-craft-${index}`);
     merged.set(id, {
-      id, name: String(item.name ?? 'Goldsmith Service'), category: (item.category as Service['category']) ?? inferredServiceCategory(item.name),
+      id, name: String(item.name ?? 'Usługa złotnicza'), category: (item.category as Service['category']) ?? inferredServiceCategory(item.name),
       price: Number(item.price ?? 0), duration: Number(item.duration ?? 30), description: String(item.description ?? item.note ?? ''),
       note: String(item.note ?? ''), showOnHome: item.active !== false, bookable: item.bookable === true,
     });
@@ -32,7 +32,7 @@ function migrateLegacyServices(parsed: Record<string, unknown>): Service[] {
     const id = String(item.id ?? `legacy-booking-service-${index}`);
     const previous = merged.get(id);
     merged.set(id, {
-      id, name: String(item.name ?? previous?.name ?? 'Appointment Service'), category: (item.category as Service['category']) ?? previous?.category ?? inferredServiceCategory(item.name, 'Bespoke'),
+      id, name: String(item.name ?? previous?.name ?? 'Wizyta w pracowni'), category: (item.category as Service['category']) ?? previous?.category ?? inferredServiceCategory(item.name, 'Bespoke'),
       price: Number(item.price ?? previous?.price ?? 0), duration: Number(item.duration ?? previous?.duration ?? 30),
       description: String(item.description ?? previous?.description ?? ''), note: previous?.note ?? String(item.description ?? ''),
       showOnHome: previous?.showOnHome ?? item.showOnHome === true, bookable: item.active !== false,
@@ -85,6 +85,9 @@ function mergeStudioData(raw: Partial<StudioData> & Record<string, unknown>): St
     studioInfo: {
       ...defaultStudioData.studioInfo,
       ...studioInfo,
+      address: studioInfo.address === '18 Rue des Ateliers, Le Marais, 75003 Paris, France · Demo address'
+        ? defaultStudioData.studioInfo.address
+        : studioInfo.address ?? defaultStudioData.studioInfo.address,
       hours: Array.isArray(studioInfo.hours) ? studioInfo.hours : defaultStudioData.studioInfo.hours,
       whatsappLink: studioInfo.whatsappLink ?? `https://wa.me/${String(studioInfo.phone ?? defaultStudioData.studioInfo.phone).replace(/\D/g, '')}`,
       announcement: { ...defaultStudioData.studioInfo.announcement, ...(studioInfo.announcement ?? {}) },
